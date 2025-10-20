@@ -19,7 +19,7 @@ def create_table():
         )
     """)
     conn.commit()
-    conn.close()
+    conn.close()  
     print("Table 'favorites' created successfully!")
 
 
