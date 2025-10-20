@@ -5,7 +5,7 @@ app = Flask(__name__)
 API_KEY = "1ef925623ec4ed663bc3300f168fbb1a"
 
 
-# ---------- DATABASE SETUP ----------
+
 def create_table():
     conn = sqlite3.connect("weather_app.db")
     cur = conn.cursor()
@@ -20,15 +20,15 @@ def create_table():
     """)
     conn.commit()
     conn.close()
-    print("✅ Table 'favorites' created successfully!")
+    print("Table 'favorites' created successfully!")
 
 
-# ---------- SAVE CITY WITH WEATHER INFO ----------
+
 def save_city(city, temp, desc, humidity):
     try:
         conn = sqlite3.connect("weather_app.db")
         cur = conn.cursor()
-        # Insert or update if city already exists
+       
         cur.execute("""
             INSERT INTO favorites (city, temp, desc, humidity)
             VALUES (?, ?, ?, ?)
@@ -40,10 +40,9 @@ def save_city(city, temp, desc, humidity):
         conn.commit()
         conn.close()
     except Exception as e:
-        print("❌ Error saving city:", e)
+        print(" Error saving city:", e)
 
 
-# ---------- GET SAVED CITIES ----------
 def get_saved_cities():
     conn = sqlite3.connect("weather_app.db")
     cur = conn.cursor()
@@ -56,7 +55,7 @@ def get_saved_cities():
     return cities
 
 
-# ---------- ROUTES ----------
+
 @app.route("/", methods=["GET", "POST"])
 def index():
     weather = None
@@ -74,7 +73,7 @@ def index():
                 "humidity": res["main"]["humidity"]
             }
 
-            # Save city + weather info
+            
             save_city(res["name"], res["main"]["temp"], res["weather"][0]["description"].title(), res["main"]["humidity"])
         else:
             weather = {"error": "City not found!"}
@@ -84,7 +83,7 @@ def index():
     return render_template("weatherapp.html", weather=weather, favorites=favorites)
 
 
-# ---------- MAIN ----------
+
 if __name__ == "__main__":
     create_table()
     app.run(debug=True, port=5013)
